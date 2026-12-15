@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MiniScore")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dee326ed45a0c86259aa2efbe09552e0410ccdf9")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7f6c23bc42d8fd0558d2e8cbe3e68f830cca966b")]
 [assembly: System.Reflection.AssemblyProductAttribute("MiniScore")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MiniScore")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

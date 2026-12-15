@@ -77,7 +77,7 @@ namespace MiniScore
             // Console.WriteLine(shots.Second);
 
             /* 실습 */
-            const int MiniScore = 0;
+            const int MinScore = 0;
             const int MaxScore = 100;
 
             Console.WriteLine("셋째 샷 점수를 입력하세요.");
