@@ -83,3 +83,133 @@ True
 | `int[] scores = new int[3]`      | 세 칸 생성 후 타입 기본값 채우기          |
 | `int[] scores = { 12, 18, 20 };` | 선언과 동시에 원소를 각각 초기화          |
 | `int[] scores = [12, 18, 20];`   | C# 12 이상의 컬렉션 식을 대상 타입에 적용 |
+
+## 18.4 1차원 배열
+
+유효한 인덱스는 `0`부터 `Length - 1`까지. `Length`는 개수. 한 번씩 처리할 때 `foreach`로 원소를, 위치를 함께 확인할 때 `for`로 인덱스를 읽는다
+
+```csharp
+int[] scores = [80, 85, 90];
+int sum = 0;
+
+for (int i = 0; i < scores.Length; i++)
+{
+    sum += scores[i];
+    Console.WriteLine($"{i + 1}번째: {scores[i]}");
+}
+
+if (scores.Length > 0)
+{
+    decimal average = (decimal)sum / scores.Length;
+    Console.WriteLine($"합계 {sum} / 평균 {average.ToString("F1", CultureInfo.InvariantCulture)}");
+}
+```
+
+**출력**
+
+```text
+1번째: 80
+2번째: 85
+3번째: 90
+합계 255 / 평균 85.0
+```
+
+`scores[scores.Length]` 는 마지막 원소 다음을 가리켜 범위 오류가 된다. 빈 배열 `Array.Empty<int>()`는 원소가 없음을 정상 결과로 표현할 때 유용. 자리 접근 또는 평균 계산이 필요하면 길이를 먼저 확인
+
+**입력 응용** 교재의 "점수 3개 입력"을 확장하면 각 `ReadLine`을 `TryParse`로 검사하고 성공한 값만 `scores[i]`에 저장. 실패 시 다시 입력받을지, 처리 자체를 종료할 지 정해서 **아직 채워지지 않은 기본값 0**을 실제 점수와 섞지 않음
+
+[교재 18.4](https://thebook.io/006890/0282/) · [합계와 평균](https://thebook.io/006890/0295/) · [입력을 배열에 저장](https://thebook.io/006890/0296/) · [빈 배열](https://thebook.io/006890/0298/)
+
+## 18.5 다차원 배열
+
+`int[,]`는 2차원 직사가형 배열. 모든 행이 같은 수의 열을 가진다. 한 칸을 읽을 때 `[행, 열]`을 쓰고, 차원별 길이는 `GetLength(차원번호)`로 읽는다
+
+```csharp
+int[,] scores =
+{
+    { 10, 20, 30},
+    { 40, 50, 60},
+};
+
+Console.WriteLine($"차원 {scores.Rank} / 원소 {scores.Length}" );
+for (int row = 0; row < scores.GetLength(0); row++)
+{
+    int sum = 0;
+    for (int col = 0; col < scores.GetLength(1); col++)
+    {
+        sum += scores[row, col];
+    }
+    Console.WriteLine($"행 {row}: {sum}");
+}
+int[,,] cube = new int[2, 2, 3];
+cube[1, 0, 2] = 47;
+Console.WriteLine($"{cube.Rank}차원 / {cube.Length}칸 / {cube[1, 0, 2]}");
+```
+
+**출력**
+
+```text
+차원 2 / 원소 6
+행 0: 60
+행 1: 150
+3차원 / 12칸 / 47
+```
+
+`Length`는 모든 차원을 곱한 전체 개수. 행을 도는 조건에 `Length`를 사용하면 실제 행 수를 지나갈 수 있음. 행·열이라는 이름은 문서와 호출자 사이의 약속으로 서울 지점별 일벌 집계 같은 표에 어느 축을 먼저 쓰는지도 적는다.
+
+[교재 18.5](https://thebook.io/006890/0299/) · [Rank와 GetLength](https://thebook.io/006890/0308/)
+
+## 18.6 가변 배열
+
+`int[][]`는 배열 안에 다른 배열을 담는 구조. 각 행의 길이를 다르게 만들 수 있음. 개별 행 역시 만들어진 인스턴스의 길이는 고정되어 있고, 더 긴 행이 필요하면 행을 새 배열로 바꾼다
+
+```csharp
+int[][] attempts = [[12, 18], [], [20, 16, 15]];
+
+for (int row = 0; row < attempts.Length; row++)
+{
+    int[] shots = attempts[row];
+    int total = 0;
+    foreach (int shot in shots)
+    {
+        total += shot;
+    }
+    Console.WriteLine($"플레이 {row}: {shots.Length}타 / {total}점");
+}
+```
+
+**출력**
+
+```text
+플레이 0: 2타 / 30점
+플레이 1: 0타 / 0점
+플레이 2: 3타 / 51점
+```
+
+`new int[3][]`로 바깥 배열만 만들면 각 행을 아직 채우지 않은 상태. 이후 행마다 배열을 대입하거나 값이 없는 행을 약속된 방식으로 처리한다. `[row][col]`로 읽을 때에 행과 열 범위를 따로 확인
+
+## 18.7 var 키워드로 배열 선언
+
+`var`를 쓰면 초기식에서 타입을 추론
+
+```csharp
+var scores = new[] { 12, 18, 20};
+var largeCounts = new[] { 1, 10_000_000_000L };
+int[] collected = [3, 6, 9];
+
+Console.WriteLine(scores.GetType().Name);
+Console.WriteLine(largeCounts.GetType().Name);
+Console.WriteLine(collected.Length);
+```
+
+**출력**
+
+```text
+Int32[]
+Int64[]
+3
+```
+
+`var scores = [12, 18, 20];`은 대상 타입을 알 수 없어 컴파일되지 않음. `var scores = new[] { 12, 18, 20};` 또는 `int[] scores = [12, 18, 20];`로 선언
+
+[교재 18.7](https://thebook.io/006890/0310/) · [Microsoft Learn · 배열](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/arrays) · [컬렉션 식](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/collection-expressions)
