@@ -202,3 +202,9 @@ Console.WriteLine(FormattableString.Invariant($"이용료 {totalFree:F2}"));
 평균 16.67점
 이용료 37.50
 ```
+
+## Node.js·NestJS에 보는 C#과 차이
+
+- **Node.js / JavaScript** · C#에서 `int count = int.MaxValue;`를 선언하고 `checked(count + 1)`을 실행하면 `OverflowException`이 발생. Node.js의 `number`는 배정밀도 부동소수점이어서 `2_147_483_647 + 1`을 표현할 수 있음. JavaScript의 안전 정수 상한은 `9_007_199_254_740_991`이고, 더 큰 정수의 정확한 게산에 `bigint`를 쓴다. 금액 계산에 C#의 `0.1m + 0.2m`이 정확히 0.3이고, JavaScript의 `0.1 + 0.2`는 `0.30000000004`다.
+
+- **NestJS / TypeScript** · `number`에도 JavaScript의 범위와 정밀도가 적용. 점수는 정수 및 범위를 검사, 큰 DB ID를 JavaScript 클라이언트와 교환할 때 처음부터 문자열로 계약할 수 있음. 예를 들어 `"9007199254740993"`을 받은 뒤 내부에서 `BigInt()`로 계산, JSON에 응답할 때 다시 문자열로 보낸다. 기본 JSON 직렬화에 `bigint`를 바로 넘기면 오류가 난다.

@@ -175,3 +175,9 @@ Console.WriteLine($"합계 {beforeCorrection} -> {afterCorrection}점");
 셋째 샷 정정 25점
 합계 50 -> 55점
 ```
+
+## Node.js와 Nest비교
+
+- **Node.js / JavaScript** · C#의 `int thirdShot = 20;`에 문자열 `"20"`을 다시 대입하면 컴파일 오류가 난다. JS의 `let thirdShot = 20`에는 같은 문자열을 대입할 수 있음. C#은 초기화 전 지역 변수 읽기를 컴파일 단계에서 잡고, JavaScript는 `let thirdShot;`가 실행된 직후 `undefined`를 준다. C#의 `const`는 컴파일 시간에 값을 정한다. JavaScript의 `const`는 `readConfig()`처럼 실행 중 구한 값을 처음에 넣을 수 있음
+
+- **NestJS / TypeScript** · `let thirdShot: number = 20`에 타입 검사가 적용. HTTP 실제 값은 파이프와 DTO 검증을 거친 뒤 서비스로 전달. 환경에서 읽어 온 총 시도 횟수 역시 설정을 읽는 시점에 변환하고 범위를 확인

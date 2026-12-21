@@ -208,3 +208,9 @@ Console.WriteLine($"합계 {totalScore}점 / 제출 여부 {isSubmitted}");
 [P] 유나
 합계 50점 / 제출 여부 True
 ```
+
+## Node.js·NestJS의 C# 차이
+
+- **Node.js / JavaScript** · C#dml `'P'`는 `char`고 `"P"`는 `string`이다. JavaScript에서 두 표기 모두 문자열이다. 이름의 앞뒤 공백을 없앨 때 C#의 `Trim()`에 대응해 `trim()`을 쓰고 반환값을 받는다.
+
+- **NestJS / TypeScript** · `mode: string`으로 받은 값에 허용 코드 검사를 추가. JSON `false`는 불리언, 쿼리`?practice=false`에서 얻은 값은 문자열. 쿼리에 `ParseBoolPipe`를 적용해 불리언으로 변환, 문자열의 truthy 규칙 때문에 연습 모드로 처리되는 상황을 피할 수 있음
